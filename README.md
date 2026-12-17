@@ -59,3 +59,30 @@ The results go to the `results` folder by default. With `--steps` the image afte
 | `--color` | colored pencil instead of graphite |
 | `--no-paper` | plain white paper |
 | `--seed` | random seed, the same seed gives the same strokes |
+
+## Project structure
+
+```
+app.py              window app (Tkinter)
+sketch.py           command line tool
+pencil/
+    utils.py        loading, saving, resizing, grayscale
+    filters.py      Gaussian blur, integral image, box filter, guided filter
+    orientation.py  structure tensor and direction field
+    flow.py         bilinear sampling and walking along the field
+    lines.py        flow based XDoG outlines
+    tonemap.py      histogram matching
+    hatching.py     pencil strokes and cross hatching
+    paper.py        paper texture with the FFT
+    color.py        sRGB and Lab conversion
+    pipeline.py     all the steps together
+tests/              tests for the algorithms
+```
+
+## Tests
+
+The tests check the algorithms on small synthetic images, for example that the integral image box filter gives the same result as a slow loop, that the structure tensor finds the right angle of stripes, and that histogram matching really gives the target distribution.
+
+```
+python -m pytest
+```
