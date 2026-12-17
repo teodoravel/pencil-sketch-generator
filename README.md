@@ -1,7 +1,51 @@
 # Pencil Sketch Generator
 
-A project for my Digital Image Processing course. The goal is a program that takes a photo and turns it into an image that looks like it was drawn by hand with a pencil.
+A project for my Digital Image Processing course. The program takes a photo and turns it into an image that looks like it was drawn by hand with a pencil: dark outlines, shading made of strokes that follow the shapes in the picture, and a bit of paper grain.
 
-I want to do it with classic image processing algorithms that I write myself with NumPy and SciPy, not with a ready made filter or a neural network.
+All of the image processing is written by me with NumPy and SciPy. Pillow is only used to read, save and resize image files.
 
-Work in progress.
+## How it works
+
+1. **Grayscale.** The photo is turned into luminance with the Rec. 601 weights (0.299 R + 0.587 G + 0.114 B).
+2. **Guided filter.** Edge preserving smoothing (He, Sun and Tang). In every window the output is a linear function of the image, so flat areas get averaged and strong edges stay sharp. It removes noise and small texture that would otherwise turn into random lines. The box filter inside it uses an integral image, so a window mean costs 4 lookups no matter how big the window is.
+3. **Structure tensor.** The products of the gradients are smoothed and the 2x2 tensor is solved for its eigenvalues in closed form. This gives the direction of the edges at every pixel and a coherence value that says how strongly oriented the area is.
+4. **Flow based XDoG outlines.** A difference of Gaussians is taken across the edges (along the gradient), then smoothed along the edges by walking along the direction field (line integral convolution). A soft tanh threshold turns the result into lines with natural pencil darkness.
+5. **Histogram matching.** Photos can be dark or bright, but a pencil drawing is mostly light paper. I match the histogram to a target where the number of pixels grows exponentially towards white, p(v) ~ exp(k v).
+6. **Strokes along the field.** Start points are placed with a probability that follows the darkness, then every point is traced forward and backward along the direction field and leaves a stroke that fades at both ends. Darker areas get a second and a third layer at an angle (cross hatching). In flat areas the strokes fall back to a diagonal direction, the way a hand would hatch.
+7. **Paper texture.** Noise with a 1/f^beta spectrum made with the FFT gives the paper grain, and the graphite sticks more to the bumps of the paper.
+8. **Putting it together.** The layers are multiplied like graphite building up on paper. A soft fill layer adds the tone that the strokes did not reach. There is also a colored pencil mode that works in Lab color space (the sRGB to Lab conversion is written by hand too).
+
+## Installation
+
+I used Python 3.12.
+
+```
+git clone https://github.com/teodoravel/pencil-sketch-generator.git
+cd pencil-sketch-generator
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+On Linux or macOS the activate line is `source .venv/bin/activate`.
+
+## Usage
+
+```
+python sketch.py photo.jpg
+python sketch.py photo.jpg -o drawing.png --color
+python sketch.py my_photos/ -o results/ --steps
+```
+
+The results go to the `results` folder by default. With `--steps` the image after every step is saved too.
+
+| Option | What it does |
+| --- | --- |
+| `--size` | longer side of the result in pixels (default 1200) |
+| `--lines` | darkness of the outlines, 0 to 1 |
+| `--line-width` | thickness of the outlines, 1 is normal |
+| `--shading` | amount of strokes, 0 to 2 |
+| `--length` | stroke length, 1 is normal |
+| `--color` | colored pencil instead of graphite |
+| `--no-paper` | plain white paper |
+| `--seed` | random seed, the same seed gives the same strokes |
