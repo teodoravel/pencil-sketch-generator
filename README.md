@@ -4,6 +4,23 @@ A project for my Digital Image Processing course. The program takes a photo and 
 
 All of the image processing is written by me with NumPy and SciPy. Pillow is only used to read, save and resize image files.
 
+![Pencil sketch of the church of St. John at Kaneo in Ohrid](examples/sketches/ohrid_church_sketch.jpg)
+
+## Examples
+
+| Photo | Pencil sketch | Colored pencil |
+| --- | --- | --- |
+| ![Church of St. John at Kaneo, Ohrid](examples/photos/ohrid_church.jpg) | ![Pencil sketch of the church](examples/sketches/ohrid_church_sketch.jpg) | ![Colored pencil version of the church](examples/sketches/ohrid_church_color.jpg) |
+| ![Tabby cat](examples/photos/cat.jpg) | ![Pencil sketch of the cat](examples/sketches/cat_sketch.jpg) | ![Colored pencil version of the cat](examples/sketches/cat_color.jpg) |
+| ![Street with steps in the old town of Ohrid](examples/photos/ohrid_street.jpg) | ![Pencil sketch of the street](examples/sketches/ohrid_street_sketch.jpg) | ![Colored pencil version of the street](examples/sketches/ohrid_street_color.jpg) |
+| ![Bicycle in front of a yellow wall](examples/photos/bicycle.jpg) | ![Pencil sketch of the bicycle](examples/sketches/bicycle_sketch.jpg) | ![Colored pencil version of the bicycle](examples/sketches/bicycle_color.jpg) |
+
+Every step for the cat photo (the single images come from `python sketch.py examples/photos/cat.jpg --steps`, here put together in one picture):
+
+![All steps of the pipeline for the cat photo](examples/steps.jpg)
+
+The example photos are from Unsplash and free to use under the Unsplash License. Photos by Adventure Albania (church), Lloyd Henneman (cat), Bushra Shabani (street) and Chris Barbalis (bicycle).
+
 ## How it works
 
 1. **Grayscale.** The photo is turned into luminance with the Rec. 601 weights (0.299 R + 0.587 G + 0.114 B).
@@ -77,6 +94,7 @@ pencil/
     color.py        sRGB and Lab conversion
     pipeline.py     all the steps together
 tests/              tests for the algorithms
+examples/           example photos and the sketches made from them
 ```
 
 ## Tests
