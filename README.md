@@ -86,3 +86,15 @@ The tests check the algorithms on small synthetic images, for example that the i
 ```
 python -m pytest
 ```
+
+## References
+
+- K. He, J. Sun, X. Tang. Guided Image Filtering. ECCV 2010 and IEEE TPAMI 2013.
+- F. C. Crow. Summed-Area Tables for Texture Mapping. SIGGRAPH 1984.
+- J. Bigun, G. H. Granlund. Optimal Orientation Detection of Linear Symmetry. ICCV 1987.
+- H. Kang, S. Lee, C. K. Chui. Coherent Line Drawing. NPAR 2007.
+- H. Winnemöller, J. E. Kyprianidis, S. C. Olsen. XDoG: An eXtended Difference-of-Gaussians Compendium Including Advanced Image Stylization. Computers and Graphics, 2012.
+- B. Cabral, L. Leedom. Imaging Vector Fields Using Line Integral Convolution. SIGGRAPH 1993.
+- X. Mao, Y. Nagasaka, A. Imamiya. Automatic Generation of Pencil Drawing from 2D Images Using Line Integral Convolution. CAD/Graphics 2001.
+- R. C. Gonzalez, R. E. Woods. Digital Image Processing (histogram specification).
+- Z. Tong, X. Chen, B. Ni, X. Wang. Sketch Generation with Drawing Process Guided by Vector Flow and Grayscale. AAAI 2021. The idea of strokes that follow a direction field and get darker with the gray level comes from this paper. My implementation uses different methods for every step.
