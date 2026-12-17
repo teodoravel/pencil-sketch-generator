@@ -31,6 +31,16 @@ On Linux or macOS the activate line is `source .venv/bin/activate`.
 
 ## Usage
 
+### Window app
+
+```
+python app.py
+```
+
+Open a photo, move the sliders if you want, press **Make sketch** and then **Save sketch**. Ctrl+O opens an image and Ctrl+S saves the result. The work runs in a second thread, so the window stays responsive and shows the progress.
+
+### Command line
+
 ```
 python sketch.py photo.jpg
 python sketch.py photo.jpg -o drawing.png --color
